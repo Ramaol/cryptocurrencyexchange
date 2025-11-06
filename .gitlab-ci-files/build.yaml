@@ -1,0 +1,26 @@
+# template
+.build_image:
+  script: &build_definition
+    - docker login -u ${REPO_USER} -p ${REPO_TOKEN} ${CI_REGISTRY}
+    - docker build -t ${CI_REGISTRY_IMAGE}/${REPO_DIR}:$TAG 
+        -t ${CI_REGISTRY_IMAGE}/${REPO_DIR}:latest
+        --build-arg PYTHON_IMAGE_TAG=${PYTHON_IMAGE_TAG} .
+    - docker push ${CI_REGISTRY_IMAGE}/${REPO_DIR}:$TAG
+    - docker push ${CI_REGISTRY_IMAGE}/${REPO_DIR}:latest
+
+build:
+  stage: build
+  retry: 1
+  needs: []
+  variables:
+    PYTHON_IMAGE_TAG: "3.11-slim"
+  script:
+  - *build_definition
+  - env |egrep TAG ; echo "$TAG"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: on_success
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: on_success
+  tags:
+    - shell-devops-lab
