@@ -27,11 +27,9 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY . .
 
-ENV DJANGO_SETTINGS_MODULE=core.settings \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    TZ=Asia/Tehran
-
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 
+    
 RUN addgroup --system django && adduser --system --ingroup django django
 USER django
 
