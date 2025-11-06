@@ -1,4 +1,5 @@
-FROM python:3.11-slim AS builder
+ARG PYTHON_IMAGE_TAG
+FROM python:${PYTHON_IMAGE_TAG} AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -18,7 +19,7 @@ RUN pip install --upgrade pip \
     && pip install --prefix=/install -r requirements.txt
 
 
-FROM python:3.11-slim
+FROM python:${PYTHON_IMAGE_TAG}
 
 WORKDIR /app
 
@@ -36,5 +37,3 @@ RUN addgroup --system django && adduser --system --ingroup django django
 USER django
 
 EXPOSE 8000
-
-CMD ["gunicorn", "core.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]
