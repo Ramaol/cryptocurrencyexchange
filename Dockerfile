@@ -1,5 +1,5 @@
 ARG PYTHON_IMAGE_TAG
-FROM python:${PYTHON_IMAGE_TAG} AS builder
+FROM python:3.11-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -19,7 +19,7 @@ RUN pip install --upgrade pip \
     && pip install --prefix=/install -r requirements.txt
 
 
-FROM python:${PYTHON_IMAGE_TAG}
+FROM python:3.11-slim
 
 WORKDIR /app
 
