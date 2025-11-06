@@ -24,7 +24,7 @@ deploy(stage):
   needs: ["build"]
   variables:
     DEPLOYMENT_FILE1: "deployment.yaml"
-    SRC_PATH: "applications/CryptoCurrencyExchange/stage"
+    SRC_PATH: "applications/exchange/stage"
     GIT_STRATEGY: none 
     TAG: v${CI_PIPELINE_IID}
   script:
