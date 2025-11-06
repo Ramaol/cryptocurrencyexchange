@@ -26,8 +26,6 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY . .
 
-RUN python3 Exchange/manage.py collectstatic --noinput
-
 ENV DJANGO_SETTINGS_MODULE=core.settings \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
