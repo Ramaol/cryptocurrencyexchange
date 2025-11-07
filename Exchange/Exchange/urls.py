@@ -1,12 +1,8 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.http import JsonResponse, HttpResponse
+from django.http import JsonResponse
 from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
 
-
-def metrics(request):
-    from prometheus_client import REGISTRY
-    return HttpResponse(generate_latest(REGISTRY), content_type=CONTENT_TYPE_LATEST)
 
 def health(request):
     return JsonResponse({"status": "ok"})
@@ -17,5 +13,5 @@ urlpatterns = [
     path("", include('users.urls')),
     path("", include('trading.urls')),
     path("health/", health),
-    path("metrics/", metrics),
+    path('', include('django_prometheus.urls')),
 ]
