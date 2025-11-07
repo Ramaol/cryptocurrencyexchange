@@ -20,7 +20,7 @@ def create_wallet(sender, instance, created, **kwargs):
 def create_bitcoin_wallet(instance: Type[Wallet], token: str) -> None:
     private_key = random_key()
     wallet_address = privtoaddr(private_key)
-    token_object = Token.objects.get(name=token)
+    token_object = Token.objects.get_or_create(name=token)
 
     Wallet.objects.create(owner=instance,
                           token=token_object,
