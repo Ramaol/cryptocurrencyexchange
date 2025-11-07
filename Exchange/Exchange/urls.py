@@ -13,5 +13,5 @@ urlpatterns = [
     path("", include('users.urls')),
     path("", include('trading.urls')),
     path("health/", health),
-    path("metrics/", include('django_prometheus.urls')),
+    path('', include('django_prometheus.urls')),
 ]
