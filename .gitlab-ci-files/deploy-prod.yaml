@@ -7,7 +7,7 @@
   - git clone https://${DEPLOYER_USER}:${TOKEN}@gitlab.com/devops2215521/service-manifests.git devops-${CI_PIPELINE_ID}-${CI_JOB_ID}
   - cd devops-${CI_PIPELINE_ID}-${CI_JOB_ID}/${SRC_PATH}
   - echo ${CI_PIPELINE_IID} ${DEPLOYMENT_FILE1}
-  - sed -i -E "s@(image:.+/stage:v)([0-9]+)@\1${CI_PIPELINE_IID}@g" ${DEPLOYMENT_FILE1}
+  - sed -i -E "s@(image:.+/prod:v)([0-9]+)@\1${CI_PIPELINE_IID}@g" ${DEPLOYMENT_FILE1}
   # - if [[ -z $(git diff --exit-code ) ]]; then if grep -q $CI_PIPELINE_IID ${DEPLOYMENT_FILE1}; then echo "Image is already deployed"; rm -rf /tmp/devops-${CI_PIPELINE_ID}-${CI_JOB_ID} || true; exit; else echo "Image tag replacement was not successful"; rm -rf /tmp/devops-${CI_PIPELINE_ID}-${CI_JOB_ID} || true; exit 1; fi fi
   - git config --global user.email deployer-user@ketabchi.com
   - git config --global user.name deployer-user
@@ -31,7 +31,7 @@ deploy(prod):
     # - if [ ! -z "$(echo ,$DEPLOY_USERS, | grep ,$GITLAB_USER_ID,)" ]; then echo "ok"; else echo "your are not allowed to deploy"; exit 1; fi
     - *deploy_staging_definition
   environment:
-    name: staging
+    name: prod
   only:
     - main
   tags:
