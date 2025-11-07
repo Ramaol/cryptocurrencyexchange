@@ -8,7 +8,7 @@ class WalletConfig(AppConfig):
     def ready(self):
         import wallet.signals
           # Ensure default tokens exist
-        from wallet.models import Token
+        from .models.token import Token
 
         default_tokens = [
             {
